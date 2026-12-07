@@ -25,7 +25,8 @@ jobs:
       - name: Install Android NDK
         uses: android-actions/setup-android@v3
         with:
-          ndk-version: 27.2.12479018
+          accept-android-sdk-licenses: true
+          packages: ndk;27.2.12479018 27.2.12479018
 
       - name: Install cargo-ndk
         run: cargo install cargo-ndk --locked
@@ -39,4 +40,5 @@ jobs:
         with:
           name: nodetunnel-android-arm64
           path: addons/nodetunnel/bin/arm64-v8a/libnodetunnel.so
-          if-no-files-found: error
+          if-no-files-found: errore
+
