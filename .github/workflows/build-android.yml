@@ -3,7 +3,9 @@ name: Build NodeTunnel Android ARM64
 on:
   workflow_dispatch:
   push:
-    branches: [ main ]
+    branches:
+      - master
+      - main
 
 permissions:
   contents: read
