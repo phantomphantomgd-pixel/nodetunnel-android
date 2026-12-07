@@ -1,0 +1,16 @@
+NodeTunnel Android ARM64 build preparation
+===========================================
+
+This source package has been prepared to ATTEMPT an Android ARM64 build in GitHub Actions.
+
+Changes:
+- Added a build-android job targeting aarch64-linux-android.
+- Added Android ARM64 artifact packaging.
+- Added Android debug/release entries to NodeTunnel.gdextension.
+
+Important:
+- No Android .so binary is included in this archive.
+- The build has NOT been run in this environment.
+- GitHub Actions must complete successfully before using the plugin.
+- This prepares arm64-v8a only.
+- Verify the produced libnodetunnel.so on a real Android device with the target Godot version.

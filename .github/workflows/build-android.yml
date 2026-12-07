@@ -1,0 +1,40 @@
+name: Build NodeTunnel Android ARM64
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+permissions:
+  contents: read
+
+jobs:
+  build-android-arm64:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-linux-android
+
+      - name: Install Android NDK
+        uses: android-actions/setup-android@v3
+        with:
+          ndk-version: 27.2.12479018
+
+      - name: Install cargo-ndk
+        run: cargo install cargo-ndk --locked
+
+      - name: Build Android ARM64 library
+        working-directory: src
+        run: cargo ndk -t arm64-v8a -o ../addons/nodetunnel/bin build --release
+
+      - name: Upload Android library
+        uses: actions/upload-artifact@v4
+        with:
+          name: nodetunnel-android-arm64
+          path: addons/nodetunnel/bin/arm64-v8a/libnodetunnel.so
+          if-no-files-found: error
